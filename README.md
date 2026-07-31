@@ -64,46 +64,15 @@ Ao mesmo tempo, o sensor HC-SR04 mede continuamente a distância frontal. Caso u
 
 ## Organização das pastas
 
-A estrutura de diretórios do projeto ainda não foi especificada no material disponível.
+Atualmente, o repositório está organizado da seguinte forma:
 
-Esta seção deverá ser atualizada de acordo com a organização real do repositório, indicando onde estão:
-
-- o código do servidor web;
-- o código de controle dos motores;
-- o código de leitura do sensor;
-- os arquivos da interface de controle;
-- os arquivos de configuração;
-- a documentação do projeto.
-
-Não foram definidos nomes de pastas ou arquivos no planejamento original. Por isso, nenhuma estrutura específica é apresentada neste README.
-
-## Como executar o projeto
-
-O material disponível descreve o funcionamento esperado do sistema, mas ainda não informa:
-
-- a linguagem de programação utilizada;
-- as bibliotecas necessárias;
-- o nome do arquivo principal;
-- os comandos de instalação;
-- o comando de inicialização da aplicação;
-- os pinos GPIO utilizados;
-- o endereço IP adotado pelo Raspberry Pi;
-- a configuração exata do ponto de acesso Wi-Fi.
-
-Por esse motivo, ainda não é possível indicar um comando exato para executar o software.
-
-O procedimento geral previsto é:
-
-1. Montar o Raspberry Pi, a Ponte H, os motores e o sensor HC-SR04 no chassi.
-2. Alimentar o Raspberry Pi com uma fonte de 5 V.
-3. Alimentar os motores com uma fonte separada.
-4. Inicializar o Raspberry Pi.
-5. Executar a aplicação responsável pelo servidor web, pelos motores e pelo sensor.
-6. Conectar o smartphone à rede Wi-Fi criada pelo Raspberry Pi.
-7. Acessar o endereço IP do veículo pelo navegador.
-8. Utilizar os botões da interface para controlar a movimentação.
-
-Os comandos exatos deverão ser adicionados a esta seção após a definição da implementação do software.
+```text
+projeto/
+├── docs/
+│   └── relatorio.md
+├── src/
+├── tests/
+└── README.md
 
 ## Etapas de desenvolvimento
 
