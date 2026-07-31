@@ -4,7 +4,17 @@
 
 # Veículo Operado Remotamente com Sistema Anticolisão
 
+**Grupo C**
+
 </div>
+
+### Integrantes
+
+| Nome | Nº USP |
+|---|---:|
+| Paulo Emanuel Castagnaro | 11261934 |
+| Thomaz Stecca Coelho | 13681634 |
+| Wesley Oliveira Cunha | 14612367 |
 
 ## Descrição
 
