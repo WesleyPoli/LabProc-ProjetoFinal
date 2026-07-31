@@ -73,6 +73,7 @@ projeto/
 ├── src/
 ├── tests/
 └── README.md
+```
 
 ## Etapas de desenvolvimento
 
