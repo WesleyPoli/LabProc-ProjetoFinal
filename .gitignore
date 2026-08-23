@@ -1,0 +1,44 @@
+# Arquivos gerados pelo CMake
+/build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+CTestTestfile.cmake
+cmake_install.cmake
+Makefile
+Testing/
+
+# Executáveis e objetos compilados
+*.o
+*.obj
+*.a
+*.so
+*.out
+*.exe
+
+# Logs e resultados temporários
+*.log
+/output/
+
+# Certificados e chaves locais
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Arquivos de ambiente
+.env
+.env.*
+
+# Configurações de editores
+.vscode/
+.idea/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Cache Python
+__pycache__/
+*.pyc

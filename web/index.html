@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#08111f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Raspberry RC Control</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">RASPBERRY PI RC</p>
+        <h1>Motion Control</h1>
+      </div>
+      <div id="connectionChip" class="status-chip offline">
+        <span class="status-dot"></span>
+        <span id="connectionText">Connecting</span>
+      </div>
+    </header>
+
+    <div id="secureWarning" class="warning hidden" role="alert">
+      Motion sensors may be blocked because this page is not using HTTPS. Manual joystick mode remains available.
+    </div>
+
+    <div id="obstacleWarning" class="warning obstacle-warning hidden" role="alert">
+      <strong>FORWARD BLOCKED</strong>
+      <span id="obstacleWarningText">Obstacle detected. Reverse only.</span>
+    </div>
+
+    <main>
+      <section class="card control-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-label">CONTROL SOURCE</p>
+            <h2>Phone controller</h2>
+          </div>
+          <div class="segmented" role="group" aria-label="Control mode">
+            <button id="tiltModeButton" class="segment active" type="button">Tilt</button>
+            <button id="manualModeButton" class="segment" type="button">Joystick</button>
+          </div>
+        </div>
+
+        <div id="tiltPanel" class="mode-panel">
+          <div class="motion-stage" aria-label="Phone tilt visualization">
+            <div class="motion-grid"></div>
+            <div class="axis axis-x"></div>
+            <div class="axis axis-y"></div>
+            <div id="motionDot" class="motion-dot"></div>
+            <div class="motion-label top">FORWARD</div>
+            <div class="motion-label bottom">REVERSE</div>
+            <div class="motion-label left">LEFT</div>
+            <div class="motion-label right">RIGHT</div>
+          </div>
+          <div class="button-row">
+            <button id="sensorButton" class="button secondary" type="button">Enable sensors</button>
+            <button id="calibrateButton" class="button secondary" type="button">Calibrate neutral</button>
+          </div>
+          <p id="sensorHint" class="hint">Hold the phone in its driving position, then calibrate.</p>
+        </div>
+
+        <div id="manualPanel" class="mode-panel hidden">
+          <div id="joystick" class="joystick" aria-label="Touch joystick">
+            <div class="joystick-ring"></div>
+            <div class="joystick-cross horizontal"></div>
+            <div class="joystick-cross vertical"></div>
+            <div id="joystickKnob" class="joystick-knob"></div>
+          </div>
+          <p class="hint">Drag and hold. Release to return to zero.</p>
+        </div>
+
+        <div class="command-grid">
+          <div class="command-meter">
+            <div class="meter-title"><span>Throttle</span><strong id="throttleValue">0%</strong></div>
+            <div class="bipolar-track"><div id="throttleBar" class="bipolar-fill vertical-fill"></div></div>
+          </div>
+          <div class="command-meter">
+            <div class="meter-title"><span>Steering</span><strong id="steeringValue">0%</strong></div>
+            <div class="bipolar-track"><div id="steeringBar" class="bipolar-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="safety-row">
+          <button id="armButton" class="button arm" type="button">
+            <span id="armIcon">○</span>
+            <span id="armText">ARM CONTROL</span>
+          </button>
+          <button id="stopButton" class="button stop" type="button">EMERGENCY STOP</button>
+        </div>
+      </section>
+
+      <section class="card telemetry-card">
+        <div class="card-heading compact">
+          <div>
+            <p class="section-label">LIVE TELEMETRY</p>
+            <h2>Drive output</h2>
+          </div>
+          <span id="watchdogBadge" class="mini-badge">WATCHDOG</span>
+        </div>
+
+        <div class="wheel-grid">
+          <div class="wheel-output">
+            <div class="wheel-label"><span>LEFT MOTOR</span><strong id="leftPwm">0%</strong></div>
+            <div class="motor-track"><div id="leftMotorBar" class="motor-fill"></div></div>
+            <small id="leftDirection">STOPPED</small>
+          </div>
+          <div class="wheel-output">
+            <div class="wheel-label"><span>RIGHT MOTOR</span><strong id="rightPwm">0%</strong></div>
+            <div class="motor-track"><div id="rightMotorBar" class="motor-fill"></div></div>
+            <small id="rightDirection">STOPPED</small>
+          </div>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="datum"><span>Pitch</span><strong id="pitchValue">--</strong></div>
+          <div class="datum"><span>Roll</span><strong id="rollValue">--</strong></div>
+          <div class="datum"><span>Gyro rate</span><strong id="gyroValue">--</strong></div>
+          <div class="datum"><span>Acceleration</span><strong id="accelValue">--</strong></div>
+          <div class="datum"><span>Latency</span><strong id="latencyValue">--</strong></div>
+          <div class="datum"><span>Command age</span><strong id="commandAgeValue">--</strong></div>
+          <div class="datum"><span>Clients</span><strong id="clientsValue">0</strong></div>
+          <div class="datum"><span>Driver</span><strong id="driverValue">--</strong></div>
+          <div class="datum"><span>Front distance</span><strong id="frontDistanceValue">Disabled</strong></div>
+          <div class="datum"><span>Forward state</span><strong id="forwardStateValue">No interlock</strong></div>
+          <div class="datum"><span>HC-SR04</span><strong id="ultrasonicStateValue">Disabled</strong></div>
+          <div class="datum"><span>Sensor age</span><strong id="sensorAgeValue">--</strong></div>
+        </div>
+      </section>
+
+      <section class="card settings-card">
+        <details>
+          <summary>
+            <div><p class="section-label">TUNING</p><h2>Control settings</h2></div>
+            <span class="chevron">⌄</span>
+          </summary>
+          <div class="settings-body">
+            <label class="slider-setting">
+              <span><b>Maximum speed</b><output id="speedOutput">65%</output></span>
+              <input id="speedSlider" type="range" min="10" max="100" value="65" step="1">
+            </label>
+            <label class="slider-setting">
+              <span><b>Maximum tilt</b><output id="tiltOutput">28°</output></span>
+              <input id="tiltSlider" type="range" min="12" max="55" value="28" step="1">
+            </label>
+            <label class="slider-setting">
+              <span><b>Steering sensitivity</b><output id="steeringOutput">1.00×</output></span>
+              <input id="steeringSlider" type="range" min="50" max="180" value="100" step="5">
+            </label>
+            <label class="slider-setting">
+              <span><b>Dead zone</b><output id="deadzoneOutput">7%</output></span>
+              <input id="deadzoneSlider" type="range" min="0" max="25" value="7" step="1">
+            </label>
+            <label class="slider-setting">
+              <span><b>Smoothing</b><output id="smoothingOutput">45%</output></span>
+              <input id="smoothingSlider" type="range" min="0" max="85" value="45" step="1">
+            </label>
+            <div class="toggle-grid">
+              <label class="toggle"><input id="invertThrottle" type="checkbox"><span></span><b>Invert throttle</b></label>
+              <label class="toggle"><input id="invertSteering" type="checkbox"><span></span><b>Invert steering</b></label>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="connection-line" aria-live="polite">
+        <span id="activityDot" class="activity-dot"></span>
+        <span id="activityText">Opening WebSocket…</span>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

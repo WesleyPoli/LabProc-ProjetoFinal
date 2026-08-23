@@ -153,7 +153,7 @@ raspberry_car :8080
 
 ## 7. Organização do repositório
 
-A estrutura final recomendada para o repositório é:
+A estrutura final para o repositório é:
 
 ```text
 projeto/
@@ -209,7 +209,7 @@ Função das principais pastas:
 - `web/`: aplicação executada no navegador do celular;
 - `tests/`: testes automatizados e de integração;
 - `deploy/`: scripts para instalar ou remover os serviços da Raspberry Pi;
-- `build/`: arquivos gerados pelo CMake; não deve ser versionada.
+- `build/`: arquivos gerados pelo CMake;
 
 Se `docs/relatorio.md`, `docs/diagramas/`, `docs/figuras/`, `docs/evidencias/` ou `LICENSE` ainda não existirem, eles devem ser criados antes da entrega final para atender à organização solicitada.
 

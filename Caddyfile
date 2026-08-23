@@ -1,0 +1,4 @@
+https://192.168.17.160 {
+    tls /home/proc/Documents/raspberry_car_sim/192.168.17.160.pem /home/proc/Documents/raspberry_car_sim/192.168.17.160-key.pem
+    reverse_proxy 127.0.0.1:8080
+}
